@@ -20,6 +20,7 @@ from construct.core import (
 from mercury_engine_data_structures.base_resource import BaseResource
 from mercury_engine_data_structures.common_types import Float, StrId, VersionAdapter
 from mercury_engine_data_structures.formats.property_enum import PropertyEnum
+from mercury_engine_data_structures.game_check import is_sr_or_else
 
 if TYPE_CHECKING:
     from mercury_engine_data_structures.game_check import Game
@@ -61,7 +62,7 @@ Behavior = Struct(
 
 BMTRE = Struct(
     _magic=Const(b"BTRE"),
-    version=VersionAdapter("1.5.0"),
+    version=is_sr_or_else(VersionAdapter("1.3.0"), VersionAdapter("1.5.0")),
     args=PrefixedArray(Int32ul, StrKeyArgument),
     behavior=Behavior,
 )
@@ -76,27 +77,32 @@ class Bmtre(BaseResource):
     def _pretty_print_line(self, text: str, depth: int) -> None:
         print("    " * depth + text)
 
+    # private func to get a behavior's class name. Dread has a "behaviortree::" namespace, Samus Returns doesn't
+    def _behavior_name(self, behavior: Container) -> str:
+        return behavior.type.removeprefix("behaviortree::")
+
     # private func to print a string's type and args
     def _type_and_args_string(self, behavior: Container) -> str:
-        res: str = behavior.type
+        res = self._behavior_name(behavior)
         if len(behavior.args) > 0:
             res += " ("
             for arg in behavior.args:
                 res += f"{arg.key}={arg.val}, "
             res = res[:-2]  # remove the last comma
             res += ")"
-        res = res[14:]  # remove "behaviortree::" from start
         return res
 
     # private func to pretty-print a behaviortree element
     def _pretty_print_behavior(self, behavior: Container, depth: int) -> None:
+        name = self._behavior_name(behavior)
+
         # Repeats the behavior of its child regardless of success or failure
-        if behavior.type == "behaviortree::CRepeat":
+        if name == "CRepeat":
             self._pretty_print_line("Repeat behavior:", depth)
             self._pretty_print_behavior(behavior.children[0], depth + 1)
 
         # if the first child returns success, runs the second child. otherwise runs the third child.
-        elif behavior.type == "behaviortree::CIf":
+        elif name == "CIf":
             self._pretty_print_line("If:", depth)
             self._pretty_print_behavior(behavior.children[0], depth + 1)
             self._pretty_print_line("Then:", depth)
@@ -105,20 +111,20 @@ class Bmtre(BaseResource):
             self._pretty_print_behavior(behavior.children[2], depth + 1)
 
         # runs children in sequence until one fails, then returns to parent
-        elif behavior.type == "behaviortree::CSequence":
+        elif name == "CSequence":
             self._pretty_print_line("Sequence:", depth)
             for child in behavior.children:
                 self._pretty_print_behavior(child, depth + 1)
 
         # runs children in sequence until one succeeds, then returns to parent
-        elif behavior.type == "behaviortree::CSelector":
+        elif name == "CSelector":
             self._pretty_print_line("Selector:", depth)
             for child in behavior.children:
                 self._pretty_print_behavior(child, depth + 1)
 
         # runs *all* children in parallel until all succeed or one fails.
         # if one fails, it terminates all other children and returns to parent
-        elif behavior.type == "behaviortree::CParallel":
+        elif name == "CParallel":
             self._pretty_print_line("Parallel:", depth)
             for child in behavior.children:
                 self._pretty_print_behavior(child, depth + 1)
