@@ -124,20 +124,20 @@ BCTEX_Dread = construct.Struct(
 
 
 class PICATextureFormat(Enum):
-    L8 = 0
-    A8 = 1
-    LA4 = 2
-    LA8 = 3
-    HiLo8 = 4
-    RGB565 = 5
-    RGB8 = 6
-    RGBA5551 = 7
-    RGBA4 = 8
-    RGBA8 = 9
-    ETC1 = 10
-    ETC1A4 = 11
-    L4 = 12
-    A4 = 13
+    RGBA8 = 0
+    RGB8 = 1
+    RGBA5551 = 2
+    RGB565 = 3
+    RGBA4 = 4
+    LA8 = 5
+    HiLo8 = 6
+    L8 = 7
+    A8 = 8
+    LA4 = 9
+    L4 = 10
+    A4 = 11
+    ETC1 = 12
+    ETC1A4 = 13
 
 
 BCTEXFormat = construct.Enum(
@@ -186,6 +186,7 @@ CTPK = construct.Struct(
         compressed=construct.Byte,
         etc1_quality=construct.Byte,
     ),
+    _image_data_begin=construct.Seek(construct.this._start + construct.this.file_header.texture_data_offset),
     image_data=construct.Bytes(construct.this.file_header.texture_data_size),
 )
 

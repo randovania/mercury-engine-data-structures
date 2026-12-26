@@ -5,7 +5,7 @@ import contextlib
 import pytest
 from tests.test_lib import parse_build_compare_editor
 
-from mercury_engine_data_structures import dread_data
+from mercury_engine_data_structures import dread_data, samus_returns_data
 from mercury_engine_data_structures.formats.msapi.bcmdl import Bcmdl
 
 # these models are copied into the pkg from the original scenarios, confirmed to bytematch
@@ -277,3 +277,26 @@ def test_change_material(dread_tree_100):
 
     assert len(encoded3) == 23300  # validate by making sure the whole file got 8b longer
     assert encoded3[0x5845:0x58A7] == replace.encode("utf-8") + b"\x00"
+
+
+@pytest.mark.parametrize("bcmdl_path", samus_returns_data.all_files_ending_with(".bcmdl"))
+def test_compare_bcmdl_sr(samus_returns_tree, bcmdl_path):
+    parse_build_compare_editor(Bcmdl, samus_returns_tree, bcmdl_path)
+
+
+@pytest.fixture()
+def sr_item_model(samus_returns_tree):
+    return samus_returns_tree.get_parsed_asset(
+        "actors/items/powerup_screwattack/models/powerup_screwattack.bcmdl", type_hint=Bcmdl
+    )
+
+
+def test_change_material_sr(sr_item_model):
+    material = sr_item_model.raw.root.materials.vals[0]
+    sr_item_model.change_material_path(material.name.val, "mp_a_much_longer_material_name00")
+    material.tex1Name.val = "another_texture"
+
+    model = Bcmdl.parse(sr_item_model.build(), sr_item_model.target_game)
+    material = model.raw.root.materials.vals[0]
+    assert material.path.val == "mp_a_much_longer_material_name00"
+    assert material.tex1Name.val == "another_texture"

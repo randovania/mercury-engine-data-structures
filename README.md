@@ -8,10 +8,10 @@ Construct type definitions for Mercury Engine
 | BAPD      | Missing              | Missing               | &check;      | &check;       | Audio Preset (positional audio data) |
 | BCCAM     | &cross;              | &cross;               | &cross;      | &cross;       | Camera Animation (used exclusively for cutscene takes) |
 | BCLGT     | &cross;              | &cross;               | Missing      | Missing       | Lighting (?) |
-| BCMDL     | &cross;              | &cross;               | &check;      | &check;       | 3D Models	  |
+| BCMDL     | &check;              | &check;               | &check;      | &check;       | 3D Models	  |
 | BCPTL     | &cross;              | &cross;               | &cross;      | &cross;       | Particle Effect |
 | BCSKLA    | &check;              | &check;               | &check;      | &check;       | Skeleton Animation |
-| BCTEX     | &cross;              | &cross;               | &check;      | &cross;       | Texture File |
+| BCTEX     | &check;              | &check;               | &check;      | &cross;       | Texture File |
 | BCURV     | Missing              | Missing               | &cross;      | &cross;       | CURV (?) |
 | BCUT      | &cross;              | &cross;               | Missing      | Missing       |	Related to cutscene files |
 | BCWAV     | &cross;              | &cross;               | Missing      | Missing       | Cafe/Citra Wave (common AAL audio format) |

@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 
 import pytest
-from tests.test_lib import parse_build_compare_editor_parsed
+from tests.test_lib import parse_build_compare_editor, parse_build_compare_editor_parsed
 
 from mercury_engine_data_structures import dread_data, samus_returns_data
 from mercury_engine_data_structures.exporters.dds import DdsExporter
@@ -1461,7 +1461,7 @@ def test_compare_dread_210(dread_tree_210, bctex_path):
 
 @pytest.mark.parametrize("bctex_path", samus_returns_data.all_files_ending_with(".bctex", sr_missing))
 def test_compare_bctex_sr(samus_returns_tree, bctex_path):
-    parse_build_compare_editor_parsed(Bctex, samus_returns_tree, bctex_path)
+    parse_build_compare_editor(Bctex, samus_returns_tree, bctex_path)
 
 
 @pytest.mark.parametrize(("bctex_path", "expected_hash"), dread_dds_exports)
