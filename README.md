@@ -37,7 +37,7 @@ Construct type definitions for Mercury Engine
 | BMSCU     | &cross;              | &cross;               | &check;      | &check;       | Cutscene Files |
 | BMSEM     | &check;              | &check;               | Missing      | Missing       | Environment Music |
 | BMSES     | &check;              | &check;               | Missing      | Missing       | Environment Sound |
-| BMSEV     | &cross;              | &cross;               | Missing      | Missing       | Environment Visuals (fx) |
+| BMSEV     | &check;              | &check;               | Missing      | Missing       | Environment Visuals (fx) |
 | BMSLD     | &check;              | &check;               | Missing      | Missing       | Samus Returns scenario entity data |
 | BMSLGROUP | Missing              | Missing               | &check;      | &check;       | SmartLink Group |
 | BMSLINK   | Missing              | Missing               | &check;      | &check;       | SmartLink (actor-specific navmesh paths) |
