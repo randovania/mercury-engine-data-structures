@@ -51,7 +51,7 @@ Construct type definitions for Mercury Engine
 | BMSSK     | Missing              | Missing               | &check;      | &check;       | GUI Skin |
 | BMSSS     | Missing              | Missing               | &check;      | &check;       | GUI SpriteSheet |
 | BMSSTOC   | Missing              | Missing               | &check;      | &check;       | Sound Table of Contents (links BFSAR sfx to BFGRP files) |
-| BMTRE     | &cross;              | &cross;               | &check;      | &check;       | Behavior Tree; entitity AI)|
+| BMTRE     | &check;              | &check;               | &check;      | &check;       | Behavior Tree; entitity AI)|
 | BMTUN     | &check;              | &check;               | Missing      | Missing       | Tunables; exposed variables	|
 | BNVIB     | Missing              | Missing               | &check;      | &check;       | Vibration Data |
 | BPSI      | &check;              | &check;               | &check;      | &check;       | PackSet; dev leftovers |
