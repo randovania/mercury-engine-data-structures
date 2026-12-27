@@ -80,7 +80,7 @@ def main():
     )
     all_asset_id = set(toc.get_all_asset_id())
 
-    known_names: dict[str, int] = json.loads(path.read_text())
+    known_names: dict[str, dict] = json.loads(path.read_text())
 
     if args.possible_new_paths:
         with args.possible_new_paths.open() as f:
@@ -94,9 +94,9 @@ def main():
 
                 for new_name in new_names:
                     if new_name not in known_names:
-                        known_names[new_name] = game.hash_asset(new_name)
+                        known_names[new_name] = {"crc": game.hash_asset(new_name)}
 
-    filtered_names = {name: value for name, value in known_names.items() if value in all_asset_id}
+    filtered_names = {name: value for name, value in known_names.items() if value["crc"] in all_asset_id}
     path.write_text(
         json.dumps(
             filtered_names,
@@ -104,7 +104,7 @@ def main():
             sort_keys=True,
         )
     )
-    asset_ids_with_names = set(filtered_names.values())
+    asset_ids_with_names = {value["crc"] for value in filtered_names.values()}
 
     print(f"Paths in toc: {len(all_asset_id)}")
     print(f"Known paths: {len(filtered_names)}")
